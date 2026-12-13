@@ -5,7 +5,7 @@
     "description": "鸿蒙版 Legado 阅读器",
     "mainElement": "MainAbility",
     "pages": "$profile:main_pages",
-    "deviceTypes": ["phone", "tablet"],
+    "deviceTypes": ["phone", "tablet", "2in1"],
     "deliveryWithInstall": true,
     "installationFree": false,
     "requestPermissions": [
