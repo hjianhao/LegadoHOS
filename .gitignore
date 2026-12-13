@@ -39,6 +39,9 @@
 /.codex
 /.deveco
 
+# DevEco local workspace cache (.deveco, project.json, configs.json)
+/.bitfun
+
 # Agent workspace config
 CLAUDE.md
 .harmonyos-ai-workspace.manifest
