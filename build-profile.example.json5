@@ -1,0 +1,54 @@
+// build-profile.example.json5
+//
+// 项目级构建配置模板。真正的 build-profile.json5 被 .gitignore 排除
+// （它含机器本地签名材料），因此不会随仓库分发。
+//
+// 新机器首次克隆后必须执行一次：
+//   cp build-profile.example.json5 build-profile.json5
+//
+// 缺少 build-profile.json5 时，DevEco Studio 会把工程目录判定为
+// 普通文件夹，提示「不是 HarmonyOS 项目」。
+//
+// 签名不要写在这里：用 DevEco Studio 打开工程 →
+// Project Structure → Signing Configs → Automatically generate signature，
+// DevEco 会自动把本机签名材料写入 build-profile.json5。
+{
+  "app": {
+    "products": [
+      {
+        "name": "default",
+        "targetSdkVersion": "26.0.0",
+        "compatibleSdkVersion": "6.1.0(23)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

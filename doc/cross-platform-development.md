@@ -50,6 +50,22 @@ If PowerShell script execution is blocked on the machine, run:
 powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1 debug
 ```
 
+## Build Profile
+
+The project-level `build-profile.json5` is ignored by git because it carries
+machine-local signing material. A fresh clone therefore has no build profile,
+and DevEco Studio will open the folder as a plain directory and report that it
+is not a HarmonyOS project.
+
+Run this once per machine before opening the project:
+
+```bash
+cp build-profile.example.json5 build-profile.json5
+```
+
+Do not commit `build-profile.json5`. See [Signing](#signing) for how signing
+material lands in that file.
+
 ## Local Properties
 
 `local.properties` is ignored by git. Copy `local.properties.example` to
@@ -79,10 +95,10 @@ Recommended flow for a new machine:
 3. Confirm the project builds once from DevEco Studio.
 4. Use the command-line build scripts after that.
 
-The current repository still keeps the project-level `build-profile.json5`
-because Hvigor reads it directly. If a machine needs different signing
-material, let DevEco update that file locally and avoid committing personal
-signing changes.
+The repository does not keep the project-level `build-profile.json5`; it is
+listed in `.gitignore` and replaced by `build-profile.example.json5`. Copy the
+example into place first (see [Build Profile](#build-profile)), then let DevEco
+Studio write the machine's own signing material into the local copy.
 
 ## Git Settings
 
